@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 Python Bootcamp PRO</title>
+    
+    <!-- CodeMirror CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+    
+    <!-- CodeMirror JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/brace-fold.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/indent-fold.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/python-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/lint/lint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/lint/python-lint.min.js"></script>
+    
+    <!-- Estilos de CodeMirror -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/fold/foldgutter.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/lint/lint.min.css">
+    
+    <!-- Pyodide para ejecutar Python -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js"></script>
+    
+    <!-- Tu CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>🐍 Python Bootcamp PRO</h1>
+                <p>Workana + Ciberseguridad - Editor Profesional</p>
+            </div>
+            <div class="stats">
+                <span>🏆 XP: <strong id="xp">0</strong></span>
+                <span>✅ Completados: <strong id="completados">0</strong>/20</span>
+                <span>🔥 Racha: <strong id="racha">0</strong></span>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="workana">💼 Workana</button>
+            <button class="tab" data-tab="cyber">🔒 Ciberseguridad</button>
+            <button class="tab" data-tab="progress">📊 Progreso</button>
+        </div>
+
+        <div class="filters">
+            <select id="filter-level">
+                <option value="all">Todos los niveles</option>
+                <option value="facil">Fácil</option>
+                <option value="medio">Medio</option>
+                <option value="dificil">Difícil</option>
+            </select>
+            <button id="btn-random">🎲 Ejercicio aleatorio</button>
+            <button id="btn-reset">🔄 Reiniciar progreso</button>
+        </div>
+
+        <main>
+            <section id="workana" class="section active">
+                <h2>💼 Workana - Ejercicios</h2>
+                <div class="exercise-list" id="workana-list"></div>
+            </section>
+
+            <section id="cyber" class="section">
+                <h2>🔒 Ciberseguridad - Ejercicios</h2>
+                <div class="exercise-list" id="cyber-list"></div>
+            </section>
+
+            <section id="progress" class="section">
+                <h2>📊 Mi Progreso</h2>
+                <div id="progress-content"></div>
+            </section>
+        </main>
+
+        <!-- MODAL CON EDITOR PROFESIONAL -->
+        <div id="modal" class="modal">
+            <div class="modal-content modal-large">
+                <span class="close">&times;</span>
+                <div id="modal-body">
+                    <!-- El contenido se llena con JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
